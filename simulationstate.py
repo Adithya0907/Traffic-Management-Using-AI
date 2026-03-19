@@ -32,7 +32,7 @@ defaultMaximum = 60
 
 signals = []
 noOfSignals = 4
-simTime = 300       # change this to change time of simulation
+simTime = 60   # change this to change time of simulation
 timeElapsed = 0
 
 currentGreen = 0   # Indicates which signal is green
@@ -42,7 +42,7 @@ currentYellow = 0   # Indicates whether yellow signal is on or off
 # Average times for vehicles to pass the intersection
 carTime = 2
 bikeTime = 1
-rickshawTime = 2.25 
+rickshawTime = 2.25
 busTime = 2.5
 truckTime = 2.5
 
@@ -71,7 +71,7 @@ directionNumbers = {0:'right', 1:'down', 2:'left', 3:'up'}
 signalCoods = [(530,230),(810,230),(810,570),(530,570)]
 signalTimerCoods = [(530,210),(810,210),(810,550),(530,550)]
 vehicleCountCoods = [(480,210),(880,210),(880,550),(480,550)]
-vehicleCountTexts = ["0", "0", "0", "0"]
+vehicleCountTexts = ["0","0","0","0"]
 
 # Coordinates of stop lines
 stopLines = {'right': 590, 'down': 330, 'left': 800, 'up': 535}
@@ -280,7 +280,7 @@ def initialize():
 def setTime():
     global noOfCars, noOfBikes, noOfBuses, noOfTrucks, noOfRickshaws, noOfLanes
     global carTime, busTime, truckTime, rickshawTime, bikeTime
-    os.system("say detecting vehicles, "+directionNumbers[(currentGreen+1)%noOfSignals])
+    # os.system("say detecting vehicles, "+directionNumbers[(currentGreen+1)%noOfSignals])
 #    detection_result=detection(currentGreen,tfnet)
 #    greenTime = math.ceil(((noOfCars*carTime) + (noOfRickshaws*rickshawTime) + (noOfBuses*busTime) + (noOfBikes*bikeTime))/(noOfLanes+1))
 #    if(greenTime<defaultMinimum):
@@ -322,7 +322,7 @@ def setTime():
     greenTime = 30
     # greenTime = random.randint(15,50)
     signals[(currentGreen+1)%(noOfSignals)].green = greenTime
-   
+
 def repeat():
     global currentGreen, currentYellow, nextGreen
     while(signals[currentGreen].green>0):   # while the timer of current green signal is not zero
@@ -351,22 +351,22 @@ def repeat():
     signals[currentGreen].green = defaultGreen
     signals[currentGreen].yellow = defaultYellow
     signals[currentGreen].red = defaultRed
-       
+    
     currentGreen = nextGreen # set next signal as green signal
     nextGreen = (currentGreen+1)%noOfSignals    # set next green signal
     signals[nextGreen].red = signals[currentGreen].yellow+signals[currentGreen].green    # set the red time of next to next signal as (yellow time + green time) of next signal
-    repeat()     
+    repeat()
 
 # Print the signal timers on cmd
-def printStatus():                                                                                           
+def printStatus():
 	for i in range(0, noOfSignals):
 		if(i==currentGreen):
 			if(currentYellow==0):
-				print(" GREEN TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+				print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 			else:
-				print("YELLOW TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+				print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 		else:
-			print("   RED TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+			print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 	print()
 
 # Update values of the signal timers after every second
@@ -504,7 +504,7 @@ class Main:
         screen.blit(timeElapsedText,(1100,50))
 
         # display the vehicles
-        for vehicle in simulation:  
+        for vehicle in simulation:
             screen.blit(vehicle.currentImage, [vehicle.x, vehicle.y])
             # vehicle.render(screen)
             vehicle.move()
@@ -512,4 +512,4 @@ class Main:
 
 Main()
 
-  
+

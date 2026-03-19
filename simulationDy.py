@@ -15,13 +15,7 @@ import pygame
 import sys
 import os
 
-# options={
-#    'model':'./cfg/yolo.cfg',     #specifying the path of model
-#    'load':'./bin/yolov2.weights',   #weights
-#    'threshold':0.3     #minimum confidence factor to create a box, greater than 0.3 good
-# }
 
-# tfnet=TFNet(options)    #READ ABOUT TFNET
 
 # Default values of signal times
 defaultRed = 150
@@ -32,9 +26,8 @@ defaultMaximum = 40
 
 signals = []
 noOfSignals = 4
-simTime = 300       # change this to change time of simulation
+simTime = 120 # change this to change time of simulation
 timeElapsed = 0
-
 currentGreen = 0   # Indicates which signal is green
 nextGreen = (currentGreen+1)%noOfSignals
 currentYellow = 0   # Indicates whether yellow signal is on or off 
@@ -42,7 +35,7 @@ currentYellow = 0   # Indicates whether yellow signal is on or off
 # Average times for vehicles to pass the intersection
 carTime = 2
 bikeTime = 1
-rickshawTime = 2.25 
+rickshawTime = 2.25
 busTime = 2.5
 truckTime = 2.5
 
@@ -71,7 +64,7 @@ directionNumbers = {0:'right', 1:'down', 2:'left', 3:'up'}
 signalCoods = [(530,230),(810,230),(810,570),(530,570)]
 signalTimerCoods = [(530,210),(810,210),(810,550),(530,550)]
 vehicleCountCoods = [(480,210),(880,210),(880,550),(480,550)]
-vehicleCountTexts = ["0", "0", "0", "0"]
+vehicleCountTexts = ["0","0","0","0"]
 
 # Coordinates of stop lines
 stopLines = {'right': 590, 'down': 330, 'left': 800, 'up': 535}
@@ -126,7 +119,7 @@ class Vehicle(pygame.sprite.Sprite):
             else:
                 self.stop = defaultStop[direction]
             # Set new starting and stopping coordinate
-            temp = self.currentImage.get_rect().width + gap    
+            temp = self.currentImage.get_rect().width + gap
             x[direction][lane] -= temp
             stops[direction][lane] -= temp
         elif(direction=='left'):
@@ -165,9 +158,9 @@ class Vehicle(pygame.sprite.Sprite):
                 vehicles[self.direction]['crossed'] += 1
             if(self.willTurn==1):
                 if(self.crossed==0 or self.x+self.currentImage.get_rect().width<mid[self.direction]['x']):
-                    if((self.x+self.currentImage.get_rect().width<=self.stop or (currentGreen==0 and currentYellow==0) or self.crossed==1) and (self.index==0 or self.x+self.currentImage.get_rect().width<(vehicles[self.direction][self.lane][self.index-1].x - gap2) or vehicles[self.direction][self.lane][self.index-1].turned==1)):                
+                    if((self.x+self.currentImage.get_rect().width<=self.stop or (currentGreen==0 and currentYellow==0) or self.crossed==1) and (self.index==0 or self.x+self.currentImage.get_rect().width<(vehicles[self.direction][self.lane][self.index-1].x - gap2) or vehicles[self.direction][self.lane][self.index-1].turned==1)):
                         self.x += self.speed
-                else:   
+                else:
                     if(self.turned==0):
                         self.rotateAngle += rotationAngle
                         self.currentImage = pygame.transform.rotate(self.originalImage, -self.rotateAngle)
@@ -183,7 +176,7 @@ class Vehicle(pygame.sprite.Sprite):
                         if(self.index==0 or self.y+self.currentImage.get_rect().height<(vehicles[self.direction][self.lane][self.index-1].y - gap2) or self.x+self.currentImage.get_rect().width<(vehicles[self.direction][self.lane][self.index-1].x - gap2)):
                             self.y += self.speed
             else: 
-                if((self.x+self.currentImage.get_rect().width<=self.stop or self.crossed == 1 or (currentGreen==0 and currentYellow==0)) and (self.index==0 or self.x+self.currentImage.get_rect().width<(vehicles[self.direction][self.lane][self.index-1].x - gap2) or (vehicles[self.direction][self.lane][self.index-1].turned==1))):                
+                if((self.x+self.currentImage.get_rect().width<=self.stop or self.crossed == 1 or (currentGreen==0 and currentYellow==0)) and (self.index==0 or self.x+self.currentImage.get_rect().width<(vehicles[self.direction][self.lane][self.index-1].x - gap2) or (vehicles[self.direction][self.lane][self.index-1].turned==1))):         
                 # (if the image has not reached its stop coordinate or has crossed stop line or has green signal) and (it is either the first vehicle in that lane or it is has enough gap to the next vehicle in that lane)
                     self.x += self.speed  # move the vehicle
 
@@ -235,10 +228,10 @@ class Vehicle(pygame.sprite.Sprite):
                     else:
                         if(self.index==0 or self.y>(vehicles[self.direction][self.lane][self.index-1].y + vehicles[self.direction][self.lane][self.index-1].currentImage.get_rect().height +  gap2) or self.x>(vehicles[self.direction][self.lane][self.index-1].x + gap2)):
                             self.y -= self.speed
-            else: 
+            else:
                 if((self.x>=self.stop or self.crossed == 1 or (currentGreen==2 and currentYellow==0)) and (self.index==0 or self.x>(vehicles[self.direction][self.lane][self.index-1].x + vehicles[self.direction][self.lane][self.index-1].currentImage.get_rect().width + gap2) or (vehicles[self.direction][self.lane][self.index-1].turned==1))):                
                 # (if the image has not reached its stop coordinate or has crossed stop line or has green signal) and (it is either the first vehicle in that lane or it is has enough gap to the next vehicle in that lane)
-                    self.x -= self.speed  # move the vehicle    
+                    self.x -= self.speed  # move the vehicle
             # if((self.x>=self.stop or self.crossed == 1 or (currentGreen==2 and currentYellow==0)) and (self.index==0 or self.x>(vehicles[self.direction][self.lane][self.index-1].x + vehicles[self.direction][self.lane][self.index-1].currentImage.get_rect().width + gap2))):                
             #     self.x -= self.speed
         elif(self.direction=='up'):
@@ -260,7 +253,7 @@ class Vehicle(pygame.sprite.Sprite):
                     else:
                         if(self.index==0 or self.x<(vehicles[self.direction][self.lane][self.index-1].x - vehicles[self.direction][self.lane][self.index-1].currentImage.get_rect().width - gap2) or self.y>(vehicles[self.direction][self.lane][self.index-1].y + gap2)):
                             self.x += self.speed
-            else: 
+            else:
                 if((self.y>=self.stop or self.crossed == 1 or (currentGreen==3 and currentYellow==0)) and (self.index==0 or self.y>(vehicles[self.direction][self.lane][self.index-1].y + vehicles[self.direction][self.lane][self.index-1].currentImage.get_rect().height + gap2) or (vehicles[self.direction][self.lane][self.index-1].turned==1))):                
                     self.y -= self.speed
 
@@ -280,7 +273,7 @@ def initialize():
 def setTime():
     global noOfCars, noOfBikes, noOfBuses, noOfTrucks, noOfRickshaws, noOfLanes
     global carTime, busTime, truckTime, rickshawTime, bikeTime
-    os.system("say detecting vehicles, "+directionNumbers[(currentGreen+1)%noOfSignals])
+    # os.system(directionNumbers[(currentGreen+1)%noOfSignals])
 #    detection_result=detection(currentGreen,tfnet)
 #    greenTime = math.ceil(((noOfCars*carTime) + (noOfRickshaws*rickshawTime) + (noOfBuses*busTime) + (noOfBikes*bikeTime))/(noOfLanes+1))
 #    if(greenTime<defaultMinimum):
@@ -296,7 +289,8 @@ def setTime():
         if(vehicle.crossed==0):
             vclass = vehicle.vehicleClass
             # print(vclass)
-            noOfBikes += 1
+            if(vclass=='bike'):
+                    noOfBikes += 1
     for i in range(1,3):
         for j in range(len(vehicles[directionNumbers[nextGreen]][i])):
             vehicle = vehicles[directionNumbers[nextGreen]][i][j]
@@ -313,7 +307,7 @@ def setTime():
                     noOfRickshaws += 1
     # print(noOfCars)
     greenTime = math.ceil(((noOfCars*carTime) + (noOfRickshaws*rickshawTime) + (noOfBuses*busTime) + (noOfTrucks*truckTime)+ (noOfBikes*bikeTime))/(noOfLanes+1))
-    # greenTime = math.ceil((noOfVehicles)/noOfLanes) 
+    # greenTime = math.ceil((noOfVehicles)/noOfLanes)
     print('Green Time: ',greenTime)
     if(greenTime<defaultMinimum):
         greenTime = defaultMinimum
@@ -321,7 +315,7 @@ def setTime():
         greenTime = defaultMaximum
     # greenTime = random.randint(15,50)
     signals[(currentGreen+1)%(noOfSignals)].green = greenTime
-   
+
 def repeat():
     global currentGreen, currentYellow, nextGreen
     while(signals[currentGreen].green>0):   # while the timer of current green signal is not zero
@@ -350,22 +344,22 @@ def repeat():
     signals[currentGreen].green = defaultGreen
     signals[currentGreen].yellow = defaultYellow
     signals[currentGreen].red = defaultRed
-       
+
     currentGreen = nextGreen # set next signal as green signal
     nextGreen = (currentGreen+1)%noOfSignals    # set next green signal
     signals[nextGreen].red = signals[currentGreen].yellow+signals[currentGreen].green    # set the red time of next to next signal as (yellow time + green time) of next signal
-    repeat()     
+    repeat()
 
 # Print the signal timers on cmd
-def printStatus():                                                                                           
+def printStatus():
 	for i in range(0, noOfSignals):
 		if(i==currentGreen):
 			if(currentYellow==0):
-				print(" GREEN TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+				print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 			else:
-				print("YELLOW TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+				print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 		else:
-			print("   RED TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
+			print(" TS",i+1,"-> r:",signals[i].red," y:",signals[i].yellow," g:",signals[i].green)
 	print()
 
 # Update values of the signal timers after every second
@@ -435,11 +429,11 @@ class Main:
     thread2.daemon = True
     thread2.start()
 
-    # Colours 
+    # Colours
     black = (0, 0, 0)
     white = (255, 255, 255)
 
-    # Screensize 
+    # Screensize
     screenWidth = 1400
     screenHeight = 800
     screenSize = (screenWidth, screenHeight)
@@ -492,7 +486,7 @@ class Main:
         signalTexts = ["","","",""]
 
         # display signal timer and vehicle count
-        for i in range(0,noOfSignals):  
+        for i in range(0,noOfSignals): 
             signalTexts[i] = font.render(str(signals[i].signalText), True, white, black)
             screen.blit(signalTexts[i],signalTimerCoods[i]) 
             displayText = vehicles[directionNumbers[i]]['crossed']
@@ -503,10 +497,10 @@ class Main:
         screen.blit(timeElapsedText,(1100,50))
 
         # display the vehicles
-        for vehicle in simulation:  
+        for vehicle in simulation:
             screen.blit(vehicle.currentImage, [vehicle.x, vehicle.y])
             # vehicle.render(screen)
             vehicle.move()
         pygame.display.update()
 
-  
+
